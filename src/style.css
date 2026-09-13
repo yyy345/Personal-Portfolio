@@ -308,6 +308,18 @@ body {
   font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.025) 1px, transparent 1px);
+  background-size: 32px 32px;
+  pointer-events: none;
+}
+
 ::selection {
   background: #bae6fd;
   color: #0f172a;
@@ -418,6 +430,33 @@ button:focus-visible {
   position: relative;
 }
 
+.case-card {
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+.case-card:hover {
+  border-color: rgba(103, 232, 249, 0.28);
+}
+
+.case-card summary::-webkit-details-marker {
+  display: none;
+}
+
+.case-card[open] .case-plus {
+  transform: rotate(45deg);
+  border-color: rgba(103, 232, 249, 0.45);
+  color: #67e8f9;
+}
+
+.case-plus {
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -429,7 +468,9 @@ button:focus-visible {
   }
 
   .surface-card,
-  .action-link {
+  .action-link,
+  .case-card,
+  .case-plus {
     transition: none;
   }
 

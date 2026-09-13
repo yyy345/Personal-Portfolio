@@ -21,6 +21,12 @@ export const navItems: NavItem[] = [
     type: 'anchor'
   },
   {
+    id: 'highlights',
+    label: 'Cases',
+    href: '#highlights',
+    type: 'anchor'
+  },
+  {
     id: 'skills',
     label: 'Skills',
     href: '#skills',

@@ -43,11 +43,15 @@ const closeMenu = () => {
         type="button"
         class="action-link inline-flex size-10 items-center justify-center rounded-lg border border-slate-200 text-slate-700 md:hidden"
         :aria-expanded="isMenuOpen"
-        aria-label="Toggle navigation"
+        :aria-label="isMenuOpen ? '关闭导航菜单' : '打开导航菜单'"
         @click="isMenuOpen = !isMenuOpen"
       >
-        <span v-if="!isMenuOpen" class="text-xl leading-none">=</span>
-        <span v-else class="text-xl leading-none">x</span>
+        <svg v-if="!isMenuOpen" aria-hidden="true" viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg v-else aria-hidden="true" viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="m6 6 12 12M18 6 6 18" />
+        </svg>
       </button>
     </nav>
 

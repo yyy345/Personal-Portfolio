@@ -18,7 +18,7 @@ const actionClasses = {
 
     <div class="relative flex max-w-4xl flex-col justify-center">
       <p class="animate-fade-up mb-4 text-sm font-semibold uppercase tracking-[0.22em] text-cyan-700">
-        Frontend Portfolio
+        {{ profile.name }} · {{ profile.englishRole }}
       </p>
 
       <h1
@@ -30,6 +30,15 @@ const actionClasses = {
       <p class="animate-fade-up animate-delay-2 mt-6 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">
         {{ profile.summary }}
       </p>
+
+      <div class="animate-fade-up animate-delay-2 mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-500">
+        <span class="inline-flex items-center gap-2">
+          <span class="size-2 rounded-full bg-emerald-500"></span>
+          {{ profile.availableTime }}
+        </span>
+        <span>{{ profile.location }}</span>
+        <span>{{ profile.expectedRoles.join(' / ') }}</span>
+      </div>
 
       <div class="animate-fade-up animate-delay-3 mt-7 flex flex-wrap gap-2">
         <span
@@ -64,6 +73,15 @@ const actionClasses = {
           :alt="profile.photoAlt"
           class="aspect-[3/4] w-full rounded-xl object-cover"
         />
+        <div class="flex items-end justify-between gap-4 px-2 pb-1 pt-4">
+          <div>
+            <p class="font-bold text-slate-950">{{ profile.name }}</p>
+            <p class="mt-1 text-sm text-slate-500">{{ profile.role }}</p>
+          </div>
+          <span class="rounded-full bg-cyan-50 px-3 py-1 text-xs font-semibold text-cyan-700">
+            Open to work
+          </span>
+        </div>
       </div>
       <div
         class="pointer-events-none absolute -bottom-4 left-1/2 h-10 w-2/3 -translate-x-1/2 rounded-full bg-slate-900/10 blur-xl"

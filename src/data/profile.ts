@@ -51,14 +51,14 @@ const resumeFileName = '姚小凤-前端开发-简历.pdf'
 const photoUrl = `${import.meta.env.BASE_URL}photo.png`
 
 export const profile: Profile = {
-  siteTitle: '前端开发',
-  name: '前端开发候选人',
-  username: '姚小凤',
+  siteTitle: '姚小凤 · Frontend',
+  name: '姚小凤',
+  username: 'yyy345',
   photoUrl,
   photoAlt: '姚小凤证件照',
   role: '前端开发实习生',
-  englishRole: 'Vue3',
-  headline: '前端开发-Vue技术栈',
+  englishRole: 'Vue 3 / TypeScript',
+  headline: '用 Vue 3 构建可复用、可交付的前端产品',
   summary:
     '目前专注于 Vue3 技术栈、组件封装与工程化实践，具备组件库开发、电商业务开发、网络请求封装和 AI 对话交互经验。',
   location: 'China',
