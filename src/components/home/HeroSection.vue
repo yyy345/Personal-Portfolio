@@ -21,14 +21,14 @@ const updatePointerGlow = (event: PointerEvent) => {
 <template>
   <section
     ref="heroRef"
-    class="hero-stage relative mx-auto grid max-w-6xl items-center gap-10 overflow-hidden px-5 py-16 lg:min-h-[760px] lg:grid-cols-[1fr_340px] lg:px-8 lg:py-24"
+    class="hero-stage relative mx-auto grid max-w-6xl items-center gap-10 overflow-hidden px-5 py-16 lg:min-h-[760px] lg:grid-cols-[minmax(0,1fr)_340px] lg:px-8 lg:py-24"
     @pointermove="updatePointerGlow"
   >
     <div class="hero-grid" aria-hidden="true"></div>
     <div class="hero-pointer-glow" aria-hidden="true"></div>
     <div class="hero-scanline" aria-hidden="true"></div>
 
-    <div class="relative flex max-w-4xl flex-col justify-center">
+    <div class="relative flex min-w-0 max-w-4xl flex-col justify-center">
       <p class="animate-fade-up mb-5 flex items-center gap-3 text-sm font-semibold text-cyan-700">
         <span class="signal-dot relative size-2.5 rounded-full bg-emerald-500"></span>
         {{ profile.name }} / {{ profile.englishRole }}
@@ -88,7 +88,7 @@ const updatePointerGlow = (event: PointerEvent) => {
       </div>
     </div>
 
-    <div class="animate-fade-up animate-delay-2 hero-portrait-wrap relative mx-auto w-full max-w-[280px] sm:max-w-[320px] lg:mr-0">
+    <div class="animate-fade-up animate-delay-2 hero-portrait-wrap relative mx-auto min-w-0 w-full max-w-[280px] sm:max-w-[320px] lg:mr-0">
       <div class="hero-orbit hero-orbit-outer" aria-hidden="true">
         <span class="hero-orbit-node">Vue</span>
       </div>
