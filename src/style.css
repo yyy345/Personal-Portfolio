@@ -361,7 +361,77 @@ button:focus-visible {
 }
 
 .animate-fade-up {
-  animation: fade-up 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+@keyframes grid-drift {
+  to {
+    transform: translate3d(32px, 32px, 0);
+  }
+}
+
+@keyframes scan-sweep {
+  0%,
+  15% {
+    transform: translateY(-140%);
+    opacity: 0;
+  }
+
+  28%,
+  72% {
+    opacity: 0.65;
+  }
+
+  86%,
+  100% {
+    transform: translateY(680%);
+    opacity: 0;
+  }
+}
+
+@keyframes orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes counter-orbit-spin {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes stream-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes signal-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.38);
+  }
+
+  50% {
+    box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
+  }
+}
+
+.animate-fade-up.is-visible {
+  animation: fade-up 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-delay-1 {
@@ -382,6 +452,145 @@ button:focus-visible {
 
 .animate-dropdown {
   animation: dropdown 0.18s ease-out both;
+}
+
+.scroll-progress {
+  box-shadow: 0 0 16px rgba(34, 211, 238, 0.65);
+  will-change: transform;
+}
+
+.hero-stage {
+  --pointer-x: 55%;
+  --pointer-y: 32%;
+  isolation: isolate;
+}
+
+.hero-grid,
+.hero-pointer-glow,
+.hero-scanline {
+  position: absolute;
+  pointer-events: none;
+}
+
+.hero-grid {
+  inset: -32px;
+  z-index: -3;
+  opacity: 0.6;
+  background-image:
+    linear-gradient(rgba(8, 145, 178, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(8, 145, 178, 0.09) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: linear-gradient(to bottom, black, transparent 88%);
+  animation: grid-drift 8s linear infinite;
+}
+
+.hero-pointer-glow {
+  left: var(--pointer-x);
+  top: var(--pointer-y);
+  z-index: -2;
+  width: 520px;
+  height: 520px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.2), rgba(56, 189, 248, 0.06) 42%, transparent 70%);
+  transform: translate(-50%, -50%);
+  transition: left 180ms ease-out, top 180ms ease-out;
+}
+
+.hero-scanline {
+  inset-inline: 2rem;
+  top: 8%;
+  z-index: -1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.75), transparent);
+  box-shadow: 0 0 24px rgba(34, 211, 238, 0.55);
+  animation: scan-sweep 6.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.signal-dot {
+  animation: signal-pulse 2.2s ease-in-out infinite;
+}
+
+.hero-marquee {
+  width: min(100%, 660px);
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, black 7%, black 93%, transparent);
+}
+
+.hero-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 24s linear infinite;
+}
+
+.hero-marquee:hover .hero-marquee-track {
+  animation-play-state: paused;
+}
+
+.hero-portrait-wrap {
+  padding-block: 2rem;
+}
+
+.hero-portrait {
+  animation: stream-float 5.6s ease-in-out infinite;
+}
+
+.hero-orbit {
+  position: absolute;
+  inset: 3%;
+  border: 1px solid rgba(8, 145, 178, 0.22);
+  border-radius: 999px;
+  animation: orbit-spin 13s linear infinite;
+}
+
+.hero-orbit-inner {
+  inset: 12%;
+  border-style: dashed;
+  animation-duration: 9s;
+  animation-direction: reverse;
+}
+
+.hero-orbit-node {
+  position: absolute;
+  left: 50%;
+  top: -15px;
+  display: grid;
+  min-width: 36px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid rgba(8, 145, 178, 0.2);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  padding-inline: 9px;
+  color: #0e7490;
+  font-size: 0.7rem;
+  font-weight: 800;
+  box-shadow: 0 8px 24px rgba(8, 145, 178, 0.14);
+  animation: counter-orbit-spin 13s linear infinite;
+}
+
+.hero-orbit-inner .hero-orbit-node {
+  animation-duration: 9s;
+  animation-direction: reverse;
+}
+
+.hero-stream-chip {
+  position: absolute;
+  right: -1rem;
+  bottom: 2.4rem;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(2, 6, 23, 0.9);
+  padding: 0.55rem 0.8rem;
+  color: #cffafe;
+  font-size: 0.72rem;
+  font-weight: 700;
+  box-shadow: 0 14px 36px rgba(2, 6, 23, 0.28);
+  backdrop-filter: blur(12px);
+  animation: stream-float 4.6s ease-in-out infinite reverse;
 }
 
 .surface-card {
@@ -467,6 +676,26 @@ button:focus-visible {
     animation: none;
   }
 
+  .animate-fade-up {
+    opacity: 1;
+    transform: none;
+  }
+
+  .hero-grid,
+  .hero-scanline,
+  .signal-dot,
+  .hero-marquee-track,
+  .hero-portrait,
+  .hero-orbit,
+  .hero-orbit-node,
+  .hero-stream-chip {
+    animation: none;
+  }
+
+  .hero-pointer-glow {
+    transition: none;
+  }
+
   .surface-card,
   .action-link,
   .case-card,
@@ -477,5 +706,15 @@ button:focus-visible {
   .surface-card:hover,
   .action-link:hover {
     transform: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-pointer-glow {
+    display: none;
+  }
+
+  .hero-stream-chip {
+    right: -0.25rem;
   }
 }
